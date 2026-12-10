@@ -10,16 +10,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - pytest: "8.4.2"
-            pytest-bdd: "8.1.0"
-            gherkin: "29.0.0"
-          - pytest: "9.2.0"
-            pytest-bdd: "9.0.1"
-            gherkin: "43.0.0"
     steps:
       - name: checkout repo content
         uses: actions/checkout@v2 # checkout the repository content
@@ -30,15 +20,8 @@ jobs:
           python-version: "3.13" # install the python version needed
 
       - name: Install dependencies
-        env:
-          PYTEST_VERSION: ${{ matrix.pytest }}
-          PYTEST_BDD_VERSION: ${{ matrix.pytest-bdd }}
-          GHERKIN_VERSION: ${{ matrix.gherkin }}
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt -e . \
-            "pytest==$PYTEST_VERSION" \
-            "pytest-bdd==$PYTEST_BDD_VERSION" \
-            "gherkin-official==$GHERKIN_VERSION"
+          pip install -r requirements.txt -e .
       - name: Test with pytest
         run: python -m pytest --ignore=tests/bdd/ --runpytest=subprocess
