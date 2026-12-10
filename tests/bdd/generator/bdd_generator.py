@@ -90,35 +90,29 @@ class BDDTestBuilder:
             "skip": '    pytest.skip("Step skipped intentionally")',
         }
         body = outcome_map.get(outcome)
-        return dedent(
-            f"""
+        return dedent(f"""
         @given("{step_text}")
         def {func_name}(request):
             {body}
-        """
-        ).strip()
+        """).strip()
 
     def _generate_test_function(
         self, feature_file: str, scenario_name: str, is_skipped: bool
     ) -> str:
         test_name = "test_" + self._sanitize_name(scenario_name)
         if is_skipped:
-            return dedent(
-                f"""
+            return dedent(f"""
             @pytest.mark.skip(reason="no way of currently testing this")
             @scenario("{feature_file}", "{scenario_name}")
             def {test_name}():
                 pass
-            """
-            ).strip()
+            """).strip()
 
-        return dedent(
-            f"""
+        return dedent(f"""
         @scenario("{feature_file}", "{scenario_name}")
         def {test_name}():
             pass
-        """
-        ).strip()
+        """).strip()
 
     def _write_steps(self):
         steps_path = self.output_dir / "test_steps.py"

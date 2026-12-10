@@ -5,5 +5,4 @@ from tests.bdd.steps.generation_steps import *
 from tests.bdd.steps.common_steps import *
 from tests.bdd.steps.step_steps import *
 
-
 scenarios("features/step.feature")

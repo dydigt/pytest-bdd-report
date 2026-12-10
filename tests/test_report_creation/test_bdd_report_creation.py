@@ -118,7 +118,8 @@ def test_create_html_report_with_custom_cucumber_path_both_without_existing_dire
 
 
 def test_utf_8_information_in_report(sample_test_with_utf_8_characters: pytest.Testdir):
-    sample_test_with_utf_8_characters.runpytest("--bdd-report=report.html")
+    result = sample_test_with_utf_8_characters.runpytest("--bdd-report=report.html")
+    assert result.ret == pytest.ExitCode.OK
     content = ""
     with open(
         (sample_test_with_utf_8_characters.tmpdir / "report.html"),
