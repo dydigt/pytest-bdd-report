@@ -11,5 +11,4 @@ from tests.bdd.steps.modal_steps import *
 from tests.bdd.steps.scenario_steps import *
 from tests.bdd.steps.return_to_top_steps import *
 
-
 scenarios("features/user_flow.feature")

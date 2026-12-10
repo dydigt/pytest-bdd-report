@@ -7,21 +7,17 @@ import pytest
 def sample_test(testdir: pytest.Testdir) -> pytest.Testdir:
     _ = testdir.makefile(
         ".feature",
-        scenario=textwrap.dedent(
-            """\
+        scenario=textwrap.dedent("""\
             Feature: Testing
                 Scenario: Test scenario
                     Given I have a scenario
                     When I start the test
                     And I know it will fails
                     Then It fails
-            """
-        ),
+            """),
     )
 
-    _ = testdir.makepyfile(
-        textwrap.dedent(
-            """\
+    _ = testdir.makepyfile(textwrap.dedent("""\
         import pytest
         from pytest_bdd import given, when, then, scenario
 
@@ -45,9 +41,7 @@ def sample_test(testdir: pytest.Testdir) -> pytest.Testdir:
         def _():
             assert False
 
-        """
-        )
-    )
+        """))
 
     return testdir
 
@@ -56,19 +50,15 @@ def sample_test(testdir: pytest.Testdir) -> pytest.Testdir:
 def sample_test_with_utf_8_characters(testdir: pytest.Testdir) -> pytest.Testdir:
     _ = testdir.makefile(
         ".feature",
-        scenario=textwrap.dedent(
-            """\
+        scenario=textwrap.dedent("""\
             Feature: Testing utf-8 characters like 👋 and 貓 feature
                 Scenario: Testing utf-8 characters like 👋 and 貓 scenario
                     Given I include a 👋 character
                     Given I include a 貓 character
-            """
-        ),
+            """),
     )
 
-    _ = testdir.makepyfile(
-        textwrap.dedent(
-            """\
+    _ = testdir.makepyfile(textwrap.dedent("""\
         import pytest
         from pytest_bdd import given, when, then, scenario, parsers
 
@@ -80,9 +70,7 @@ def sample_test_with_utf_8_characters(testdir: pytest.Testdir) -> pytest.Testdir
         def _(character):
             pass
 
-        """
-        )
-    )
+        """))
     return testdir
 
 
@@ -90,15 +78,11 @@ def sample_test_with_utf_8_characters(testdir: pytest.Testdir) -> pytest.Testdir
 def empty_test(testdir: pytest.Testdir) -> pytest.Testdir:
     _ = testdir.makefile(
         ".feature",
-        scenario=textwrap.dedent(
-            """\
-            """
-        ),
+        scenario=textwrap.dedent("""\
+            """),
     )
 
-    _ = testdir.makepyfile(
-        textwrap.dedent(
-            """\
+    _ = testdir.makepyfile(textwrap.dedent("""\
         import pytest
         from pytest_bdd import given, when, then, scenario
 
@@ -122,9 +106,7 @@ def empty_test(testdir: pytest.Testdir) -> pytest.Testdir:
         def _():
             assert False
 
-        """
-        )
-    )
+        """))
 
     return testdir
 
@@ -133,15 +115,11 @@ def empty_test(testdir: pytest.Testdir) -> pytest.Testdir:
 def fixture_error_test(testdir: pytest.Testdir) -> pytest.Testdir:
     _ = testdir.makefile(
         ".feature",
-        scenario=textwrap.dedent(
-            """\
-            """
-        ),
+        scenario=textwrap.dedent("""\
+            """),
     )
 
-    _ = testdir.makepyfile(
-        textwrap.dedent(
-            """\
+    _ = testdir.makepyfile(textwrap.dedent("""\
             import pytest
 
 
@@ -151,9 +129,7 @@ def fixture_error_test(testdir: pytest.Testdir) -> pytest.Testdir:
 
             def test_smth():
                 assert True
-        """
-        )
-    )
+        """))
 
     return testdir
 
@@ -162,15 +138,11 @@ def fixture_error_test(testdir: pytest.Testdir) -> pytest.Testdir:
 def no_bdd_test(testdir: pytest.Testdir) -> pytest.Testdir:
     _ = testdir.makefile(
         ".feature",
-        scenario=textwrap.dedent(
-            """\
-            """
-        ),
+        scenario=textwrap.dedent("""\
+            """),
     )
 
-    _ = testdir.makepyfile(
-        textwrap.dedent(
-            """\
+    _ = testdir.makepyfile(textwrap.dedent("""\
             import pytest
 
             def unit_test_foo():
@@ -178,8 +150,6 @@ def no_bdd_test(testdir: pytest.Testdir) -> pytest.Testdir:
 
             def unit_test_bar():
                 assert False
-        """
-        )
-    )
+        """))
 
     return testdir
