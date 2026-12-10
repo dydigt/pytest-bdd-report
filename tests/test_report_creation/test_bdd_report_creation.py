@@ -39,6 +39,20 @@ def test_create_report_with_no_bdd_tests(no_bdd_test: pytest.Testdir):
     assert (no_bdd_test.tmpdir / "empty.html").exists()
 
 
+def test_report_contains_failed_scenario_and_steps(sample_test: pytest.Testdir):
+    result = sample_test.runpytest("--bdd-report=report.html")
+
+    assert result.ret == pytest.ExitCode.TESTS_FAILED
+    with open(sample_test.tmpdir / "report.html", encoding="utf-8") as report:
+        content = report.read()
+    assert "Test scenario" in content
+    assert "I have a scenario" in content
+    assert "It fails" in content
+    assert 'class="failed-scenario scenario-container"' in content
+    assert 'data-testid="step-passed"' in content
+    assert 'data-testid="step-failed"' in content
+
+
 @pytest.mark.parametrize(
     "directory, name",
     [
@@ -118,7 +132,8 @@ def test_create_html_report_with_custom_cucumber_path_both_without_existing_dire
 
 
 def test_utf_8_information_in_report(sample_test_with_utf_8_characters: pytest.Testdir):
-    sample_test_with_utf_8_characters.runpytest("--bdd-report=report.html")
+    result = sample_test_with_utf_8_characters.runpytest("--bdd-report=report.html")
+    assert result.ret == pytest.ExitCode.OK
     content = ""
     with open(
         (sample_test_with_utf_8_characters.tmpdir / "report.html"),

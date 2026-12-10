@@ -63,6 +63,8 @@ Requirements
 * pytest
 * pytest-bdd
 
+The test suite covers pytest-bdd 8 and 9.
+
 
 Installation
 ------------
