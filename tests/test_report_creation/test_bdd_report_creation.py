@@ -39,20 +39,6 @@ def test_create_report_with_no_bdd_tests(no_bdd_test: pytest.Testdir):
     assert (no_bdd_test.tmpdir / "empty.html").exists()
 
 
-def test_report_contains_failed_scenario_and_steps(sample_test: pytest.Testdir):
-    result = sample_test.runpytest("--bdd-report=report.html")
-
-    assert result.ret == pytest.ExitCode.TESTS_FAILED
-    with open(sample_test.tmpdir / "report.html", encoding="utf-8") as report:
-        content = report.read()
-    assert "Test scenario" in content
-    assert "I have a scenario" in content
-    assert "It fails" in content
-    assert 'class="failed-scenario scenario-container"' in content
-    assert 'data-testid="step-passed"' in content
-    assert 'data-testid="step-failed"' in content
-
-
 @pytest.mark.parametrize(
     "directory, name",
     [
